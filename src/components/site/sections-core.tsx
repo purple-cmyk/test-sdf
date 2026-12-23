@@ -3,59 +3,6 @@ import { CalendarDays, MapPin, Sparkles, ArrowUpRight } from "lucide-react";
 import { MagneticLink, Reveal, Section, SectionHeading } from "./primitives";
 import { images } from "./data";
 
-/* ------------------------- SECTION 02 — ABOUT ------------------------- */
-export function About() {
-  return (
-    <Section id="about" className="border-t border-border/60">
-      <div className="grid gap-16 lg:grid-cols-[1.1fr_1fr] lg:gap-24">
-        <div>
-          <SectionHeading
-            index=""
-            eyebrow=""
-            title="A gathering for researchers, leaders, and public-interest security."
-            description="We are a member-led collective bringing together researchers, industry leaders, and policy-minded practitioners to discuss the most important questions shaping digital trust, evidence, and accountability."
-          />
-        </div>
-
-        <div className="relative">
-          <div
-            aria-hidden
-            className="absolute -inset-10 -z-10 rounded-full opacity-[0.20] blur-[60px]"
-            style={{
-              background:
-                "radial-gradient(circle, color-mix(in oklab,var(--violet) 15%,transparent), transparent 70%)",
-            }}
-          />
-          <div className="rounded-sm border border-border bg-background p-7 sm:p-8">
-            <p className="eyebrow">Mission</p>
-            <p className="mt-5 text-base leading-relaxed text-foreground/90 sm:text-lg">
-              We aim to be a bridge between technical practitioners, industry leaders, and policymakers — bringing real-world security challenges into open conversation and action. The Society exists to connect deep technical understanding with public accountability, so that what is learned in the field can help shape stronger, safer systems for everyone.
-            </p>
-
-            <div className="mt-8 border-t border-border pt-6">
-              <p className="font-mono text-[10px] tracking-[0.22em] text-muted-foreground">
-                CHAIR
-              </p>
-              <h3 className="mt-3 font-display text-2xl font-medium tracking-tight text-foreground">
-                Gaurav Gupta
-              </h3>
-              <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-                Under his leadership, the Society focuses on building an ecosystem where research, mentorship, and responsible innovation move together. His vision is to cultivate a community that learns deeply, thinks critically, and helps shape a more secure digital future.
-              </p>
-            </div>
-
-            <div className="mt-8 rounded-sm border border-border bg-surface/30 p-5">
-              <p className="text-sm leading-relaxed text-muted-foreground">
-                The goal is not only to advance technical capability, but also to translate that capability into conversations that matter beyond the lab.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </Section>
-  );
-}
-
 /* --------------------- SECTION 03 — CONFERENCE ------------------------ */
 const TARGET = new Date("2027-01-03T09:00:00Z").getTime();
 

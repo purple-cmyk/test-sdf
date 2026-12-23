@@ -3,7 +3,7 @@ import { MouseGlow, ScrollProgress, SmoothScroll } from "@/components/site/atmos
 import { Nav } from "@/components/site/nav";
 import { Hero } from "@/components/site/hero";
 import { CinematicGallery } from "@/components/site/gallery";
-import { About, Conference } from "@/components/site/sections-core";
+import { Conference } from "@/components/site/sections-core";
 import {
   Highlights,
   Speakers,
@@ -38,10 +38,9 @@ function Index() {
       <main className="relative z-10">
         <Hero />
         <CinematicGallery />
-        <About />
+        <Speakers />
         <Conference />
         <Highlights />
-        <Speakers />
         <Workshops />
         <Sponsors />
         <Join />

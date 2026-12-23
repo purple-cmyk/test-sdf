@@ -114,7 +114,7 @@ export function Speakers() {
           <SectionHeading
             index=""
             eyebrow=""
-            title="Featured Speakers"
+            title="Our Team"
             description="Leading voices in digital forensics and cyber investigations."
           />
         </Reveal>

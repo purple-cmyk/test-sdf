@@ -252,10 +252,10 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { MagneticLink } from "./primitives";
 import { cn } from "@/lib/utils";
-import sdfLockupLight from "@/logo/SDF-lockup-light.svg";
+import sdfMarkDarkNoBg from "@/logo/SDF-mark-dark-no-bg.svg";
 
 const links = [
-  { href: "/#about", label: "About Society" },
+  { href: "/#speakers", label: "About Society" },
   { href: "/membership", label: "Membership" },
   { href: "/#highlights", label: "Events" },
   { href: "/ifip-conference", label: "IFIP Conference" },
@@ -319,14 +319,18 @@ export function Nav() {
           className="group flex items-center gap-2.5"
           aria-label="Home"
         >
-          <img
-            src={sdfLockupLight}
-            alt="Society of Digital Forensic"
-            width={1900}
-            height={620}
-            decoding="async"
-            className="h-8 w-auto max-w-[175px] brightness-[1.22] contrast-[1.18] drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)] transition-transform duration-500 group-hover:scale-[1.02] min-[400px]:h-9 min-[400px]:max-w-[195px] sm:h-11 sm:max-w-[250px]"
-          />
+          <span className="relative h-10 w-10 shrink-0 transition-transform duration-500 group-hover:scale-[1.04] sm:h-12 sm:w-12">
+            <img
+              src={sdfMarkDarkNoBg}
+              alt=""
+              aria-hidden="true"
+              decoding="async"
+              className="h-full w-full object-contain brightness-[1.45] contrast-[1.12] saturate-[1.12] drop-shadow-[0_3px_10px_rgba(0,0,0,0.82)]"
+            />
+          </span>
+          <span className="ml-2.5 font-serif text-lg font-medium tracking-[0.08em] text-white drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)] sm:text-xl">
+            SDF
+          </span>
         </a>
 
         {/* Desktop Navigation */}

@@ -65,15 +65,7 @@ export function ScrollProgress() {
       window.removeEventListener("resize", onScroll);
     };
   }, []);
-  return (
-    <div className="pointer-events-none fixed inset-x-0 top-0 z-[70] h-[2px] bg-slate-200">
-      <div
-        ref={progressRef}
-        className="h-full origin-left bg-slate-900"
-        style={{ transform: "scaleX(0)" }}
-      />
-    </div>
-  );
+  return null;
 }
 
 /* ---------------- Custom cursor (disabled) ---------------- */

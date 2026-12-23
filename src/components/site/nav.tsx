@@ -275,20 +275,42 @@ export function Nav() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  useEffect(() => {
+    if (!open) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    const onResize = () => {
+      if (window.innerWidth >= 1024) setOpen(false);
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+    window.addEventListener("resize", onResize);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("resize", onResize);
+    };
+  }, [open]);
+
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-[60] transition-all duration-700 ease-[var(--ease-luxe)]",
-        scrolled ? "py-3" : "py-6",
+        "fixed inset-x-0 top-0 z-[60] transition-all duration-500 ease-[var(--ease-luxe)]",
       )}
     >
       <nav
         aria-label="Primary"
         className={cn(
-          "mx-auto flex w-[min(94vw,80rem)] items-center justify-between rounded-full border px-5 py-3 transition-all duration-300",
+          "flex h-16 w-full items-center justify-between px-3 transition-[height,background-color,box-shadow] duration-300 sm:h-[68px] sm:px-5 lg:px-8",
           scrolled
-            ? "border-slate-200 bg-white/95 text-slate-900 shadow-sm"
-            : "border-white/20 bg-slate-950/65 text-white shadow-lg shadow-black/10 backdrop-blur-xl",
+            ? "bg-slate-950/95 text-white shadow-[0_14px_44px_rgba(0,0,0,0.34),0_-1px_0_rgba(255,255,255,0.04)_inset] backdrop-blur-2xl"
+            : "bg-transparent text-white",
         )}
       >
         {/* Logo */}
@@ -303,7 +325,7 @@ export function Nav() {
             width={1900}
             height={620}
             decoding="async"
-            className="h-14 w-auto transition-transform duration-500 group-hover:scale-[1.02] sm:h-16"
+            className="h-8 w-auto max-w-[175px] brightness-[1.22] contrast-[1.18] drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)] transition-transform duration-500 group-hover:scale-[1.02] min-[400px]:h-9 min-[400px]:max-w-[195px] sm:h-11 sm:max-w-[250px]"
           />
         </a>
 
@@ -313,19 +335,13 @@ export function Nav() {
             <li key={link.href}>
               <a
                 href={link.href}
-                className={cn(
-                  "group relative rounded-full px-4 py-2 text-[13px] transition-colors duration-300",
-                  scrolled
-                    ? "text-slate-600 hover:text-slate-950"
-                    : "text-white/90 hover:text-white",
-                )}
+                className="group relative px-3 py-2 text-[13.8px] text-white/90 drop-shadow-[0_2px_5px_rgba(0,0,0,0.95)] transition-colors duration-300 hover:text-white xl:px-4 xl:text-[14.95px]"
               >
                 {link.label}
 
                 <span
                   className={cn(
-                    "absolute inset-x-4 -bottom-0.5 h-px scale-x-0 transition-transform duration-500 ease-[var(--ease-luxe)] group-hover:scale-x-100",
-                    scrolled ? "bg-primary/70" : "bg-white/80",
+                    "absolute inset-x-3 bottom-0 h-px scale-x-0 bg-white/90 transition-transform duration-500 ease-[var(--ease-luxe)] group-hover:scale-x-100",
                   )}
                 />
               </a>
@@ -338,7 +354,7 @@ export function Nav() {
           {/* Generic CTA */}
           <MagneticLink
             href="/#workshops"
-            className="hidden px-5 py-2.5 text-[13px] sm:inline-flex"
+            className="hidden h-9 items-center border border-white/35 bg-transparent px-4 text-[13.8px] text-white shadow-none backdrop-blur-none sm:inline-flex xl:px-5 xl:text-[14.95px]"
           >
             Learn More
           </MagneticLink>
@@ -349,11 +365,9 @@ export function Nav() {
             onClick={() => setOpen((value) => !value)}
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
+            aria-controls="mobile-navigation"
             className={cn(
-              "grid h-10 w-10 place-items-center rounded-full border lg:hidden",
-              scrolled
-                ? "border-slate-300 text-slate-900"
-                : "border-white/40 text-white",
+              "grid h-11 w-11 shrink-0 place-items-center rounded-full border border-white/30 text-white transition-colors hover:bg-white/10 lg:hidden",
             )}
           >
             {open ? (
@@ -369,6 +383,7 @@ export function Nav() {
       <AnimatePresence>
         {open ? (
           <motion.div
+            id="mobile-navigation"
             initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
@@ -376,7 +391,7 @@ export function Nav() {
               duration: 0.45,
               ease: [0.19, 1, 0.22, 1],
             }}
-            className="mx-auto mt-3 w-[min(94vw,80rem)] rounded-3xl border border-slate-200 bg-white p-5 shadow-sm lg:hidden"
+            className="fixed inset-x-0 top-16 max-h-[calc(100dvh-4rem)] overflow-y-auto bg-slate-950/95 px-5 py-5 text-white shadow-[0_18px_40px_rgba(0,0,0,0.35)] backdrop-blur-xl sm:top-[68px] sm:max-h-[calc(100dvh-68px)] lg:hidden"
           >
             <ul className="flex flex-col">
               {links.map((link) => (
@@ -384,7 +399,7 @@ export function Nav() {
                   <a
                     href={link.href}
                     onClick={() => setOpen(false)}
-                    className="block border-b border-border/60 py-3.5 font-display text-lg tracking-tight last:border-0"
+                    className="block border-b border-white/10 py-3 font-display text-[18.4px] tracking-tight text-white last:border-0"
                   >
                     {link.label}
                   </a>
@@ -396,7 +411,7 @@ export function Nav() {
             <a
               href="/#join"
               onClick={() => setOpen(false)}
-              className="mt-4 block rounded-full bg-primary px-5 py-3 text-center text-sm font-medium text-primary-foreground"
+              className="mt-4 block rounded-full bg-primary px-5 py-3 text-center text-[16.1px] font-medium text-primary-foreground"
             >
               Get Involved
             </a>

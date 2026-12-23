@@ -307,7 +307,7 @@ export function Nav() {
       <nav
         aria-label="Primary"
         className={cn(
-          "flex h-16 w-full items-center justify-between px-3 transition-[height,background-color,box-shadow] duration-300 sm:h-[68px] sm:px-5 lg:px-8",
+          "flex h-[70.4px] w-full items-center justify-between px-3 transition-[height,background-color,box-shadow] duration-300 sm:h-[74.8px] sm:px-5 lg:px-8",
           scrolled
             ? "bg-slate-950/95 text-white shadow-[0_14px_44px_rgba(0,0,0,0.34),0_-1px_0_rgba(255,255,255,0.04)_inset] backdrop-blur-2xl"
             : "bg-transparent text-white",
@@ -395,7 +395,7 @@ export function Nav() {
               duration: 0.45,
               ease: [0.19, 1, 0.22, 1],
             }}
-            className="fixed inset-x-0 top-16 max-h-[calc(100dvh-4rem)] overflow-y-auto bg-slate-950/95 px-5 py-5 text-white shadow-[0_18px_40px_rgba(0,0,0,0.35)] backdrop-blur-xl sm:top-[68px] sm:max-h-[calc(100dvh-68px)] lg:hidden"
+            className="fixed inset-x-0 top-[70.4px] max-h-[calc(100dvh-70.4px)] overflow-y-auto bg-slate-950/95 px-5 py-5 text-white shadow-[0_18px_40px_rgba(0,0,0,0.35)] backdrop-blur-xl sm:top-[74.8px] sm:max-h-[calc(100dvh-74.8px)] lg:hidden"
           >
             <ul className="flex flex-col">
               {links.map((link) => (

@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowUpRight, CalendarDays, FileText, MapPin } from "lucide-
 import { CinematicGallery } from "./gallery";
 import { partners, sponsors } from "./data";
 import { REGISTRATION_URL } from "./registration";
+import ifipLogo from "@/logo/logo_ifip.jpg";
 
 export function IfipConferencePage() {
   return (
@@ -28,8 +29,12 @@ export function IfipConferencePage() {
       {/* Top Institutional Reference Bar */}
       <div className="border-b border-border/60 bg-muted/40">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-3 text-xs tracking-wider text-muted-foreground uppercase">
-          <div className="flex items-center gap-2.5 font-mono">
-            <span className="h-1.5 w-1.5 bg-foreground" />
+          <div className="flex items-center gap-3 font-mono">
+            <img
+              src={ifipLogo}
+              alt="IFIP"
+              className="h-10 w-auto object-contain mix-blend-multiply"
+            />
             <span>IFIP Working Group 11.9 • Digital Forensics</span>
           </div>
           <a
@@ -59,9 +64,16 @@ export function IfipConferencePage() {
             Conference Registration &amp; Delegate Information
           </p>
 
-          <h1 className="mt-4 max-w-4xl text-3xl font-semibold tracking-tight text-foreground sm:text-5xl lg:text-[3.25rem] lg:leading-[1.12]">
-            IFIP Working Group 11.9 Conference on Digital Forensics
-          </h1>
+          <div className="mt-5 flex flex-col items-start gap-5 sm:flex-row sm:items-center">
+            <img
+              src={ifipLogo}
+              alt="IFIP"
+              className="h-20 w-auto shrink-0 object-contain mix-blend-multiply sm:h-24"
+            />
+            <h1 className="max-w-4xl text-3xl font-semibold tracking-tight text-foreground sm:text-5xl lg:text-[3.25rem] lg:leading-[1.12]">
+              IFIP Working Group 11.9 Conference on Digital Forensics
+            </h1>
+          </div>
 
           <p className="mt-6 max-w-3xl text-base leading-relaxed text-muted-foreground sm:text-lg">
             IFIP Working Group 11.9 on Digital Forensics is an active international community of

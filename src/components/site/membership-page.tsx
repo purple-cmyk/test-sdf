@@ -341,7 +341,7 @@ function PriceOption({
       href={href}
       className="group relative flex h-16 flex-col items-center justify-center overflow-hidden rounded-md border border-border bg-background px-2.5 text-center transition-all duration-300 ease-out hover:border-primary/70 hover:bg-primary/5"
     >
-      <div className="flex flex-col items-center transition-all duration-300 ease-out group-hover:-translate-y-7 group-hover:opacity-0">
+      <div className="flex flex-col items-center transition-all duration-300 ease-out md:group-hover:-translate-y-7 md:group-hover:opacity-0">
         <div className="flex items-center justify-center gap-2">
           <span className="text-[15px] font-medium text-foreground md:text-[16px]">
             {price}
@@ -354,7 +354,11 @@ function PriceOption({
         </div>
       </div>
 
-      <div className="absolute inset-0 flex translate-y-7 items-center justify-center text-[15px] font-medium text-primary opacity-0 transition-all duration-300 ease-out group-hover:translate-y-0 group-hover:opacity-100 md:text-[16px]">
+      <span className="mt-1 text-[12px] font-medium text-primary md:hidden">
+        {price === "Custom" ? "Contact us" : "Apply now"}
+      </span>
+
+      <div className="absolute inset-0 hidden translate-y-7 items-center justify-center text-[15px] font-medium text-primary opacity-0 transition-all duration-300 ease-out group-hover:translate-y-0 group-hover:opacity-100 md:flex md:text-[16px]">
         {price === "Custom" ? "Contact us" : "Apply now"}
       </div>
     </a>
@@ -363,8 +367,8 @@ function PriceOption({
 
 export function MembershipPage() {
   return (
-    <div className="min-h-screen bg-background text-foreground" style={{ fontSize: "1.15rem" }}>
-      <div className="mx-auto max-w-7xl px-6 py-12 md:px-10 md:py-16">
+    <div className="min-h-screen min-w-0 bg-background text-foreground">
+      <div className="mx-auto w-full max-w-7xl min-w-0 px-4 py-12 sm:px-6 md:px-10 md:py-16">
         {/* Back Home */}
         <Link
           to="/"
@@ -394,9 +398,9 @@ export function MembershipPage() {
         </div>
 
         {/* Membership Table */}
-        <div className="mt-12 overflow-hidden rounded-sm border border-border bg-surface/40">
+        <div className="mt-12 hidden overflow-hidden rounded-sm border border-border bg-surface/40 md:block">
           <div className="overflow-x-auto">
-            <table className="min-w-[720px] w-full border-separate border-spacing-0">
+            <table className="w-full min-w-[720px] border-separate border-spacing-0">
               <thead>
                 <tr className="bg-surface/80">
                   <th className="w-[32%] border-b border-border px-4 py-4 text-left font-medium">
@@ -473,6 +477,49 @@ export function MembershipPage() {
           </div>
         </div>
 
+        <div className="mt-8 grid gap-4 md:hidden">
+          {membershipPlans.map((plan) => (
+            <article
+              key={plan.type}
+              className="min-w-0 rounded-sm border border-border bg-surface/40 p-4"
+            >
+              <h3 className="font-display text-xl tracking-tight text-foreground">
+                {plan.type}
+              </h3>
+              {plan.details ? (
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  {plan.details}
+                </p>
+              ) : null}
+
+              <div className="mt-4 grid grid-cols-1 gap-2 min-[390px]:grid-cols-3">
+                {[
+                  { label: "1 Year*", price: plan.yearly, href: plan.yearlyHref },
+                  { label: "5 Years", price: plan.fiveYear, href: plan.fiveYearHref },
+                  { label: "Lifetime", price: plan.lifetime, href: plan.lifetimeHref },
+                ].map((option) => (
+                  <div key={option.label} className="min-w-0">
+                    <p className="mb-1.5 text-center font-mono text-[10px] uppercase tracking-[0.14em] text-primary">
+                      {option.label}
+                    </p>
+                    {option.price ? (
+                      <PriceOption
+                        price={option.price}
+                        href={option.href}
+                        showOriginalPrice={
+                          plan.type === "Student Plan" || plan.type === "Individual Plan"
+                        }
+                      />
+                    ) : (
+                      <div className="h-16 rounded-md border border-transparent" />
+                    )}
+                  </div>
+                ))}
+              </div>
+            </article>
+          ))}
+        </div>
+
         <section
           aria-labelledby="idefence-benefit-title"
           className="mt-10 grid overflow-hidden border border-primary/30 bg-surface/40 md:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]"
@@ -541,8 +588,8 @@ export function MembershipPage() {
         <div className="mt-6 flex items-start gap-3 rounded-sm border border-border bg-surface/30 p-5">
           <Mail className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
 
-          <p className="text-[15px] leading-relaxed text-muted-foreground md:text-[16px]">
-            For any queries regarding membership, please reach out to us at <b>{"contact@societyofdigitalforensic.com "} </b>
+          <p className="min-w-0 text-[15px] leading-relaxed text-muted-foreground [overflow-wrap:anywhere] md:text-[16px]">
+            For any queries regarding membership, please reach out to us at <b>contact@societyofdigitalforensic.com </b>
           </p>
         </div>
 

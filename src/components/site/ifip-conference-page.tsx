@@ -5,7 +5,7 @@ import { sponsors } from "./data";
 import { REGISTRATION_URL } from "./registration";
 import ifipLogo from "@/logo/logo_ifip.jpg";
 import fourN6PublicationsLogo from "@/assets/conference/4N6-publications-logo.jpeg";
-import fourN6NewsLogo from "@/assets/conference/4N6-news-logo.PNG";
+import fourN6NewsLogo from "@/assets/conference/4N6-news-logo.png";
 import idefenceLogo from "@/assets/conference/iDefence-logo.jpeg";
 import cyethackLogo from "@/logo/cyethack-logo.png";
 import forensicCybertechLogo from "@/logo/forensic-cybertech.jpg";
@@ -366,13 +366,13 @@ export function IfipConferencePage() {
       </section>
 
       {/* Persistent Bouncing Floating "Register Now" Button (Bottom Right) */}
-      <div className="fixed right-6 bottom-6 z-50">
+      <div className="fixed right-6 bottom-6 z-50 max-[639px]:right-3 max-[639px]:bottom-3">
         <a
           href={REGISTRATION_URL}
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Register Now for IFIP Working Group 11.9 Conference"
-          className="animate-register-bounce group flex items-center gap-2.5 rounded-full border border-foreground bg-foreground px-5 py-3 text-sm font-medium tracking-wide text-background shadow-lg transition-colors hover:bg-background hover:text-foreground focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:outline-none"
+          className="animate-register-bounce group flex items-center gap-2.5 rounded-full border border-foreground bg-foreground px-5 py-3 text-sm font-medium tracking-wide text-background shadow-lg transition-colors hover:bg-background hover:text-foreground focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:outline-none max-[639px]:px-4 max-[639px]:py-2.5"
         >
           <span>Register Now</span>
           <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

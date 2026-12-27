@@ -56,12 +56,21 @@ export function Hero() {
   const reduced = useReducedMotion();
   const isInView = useInView(ref);
   const [splineApp, setSplineApp] = useState<Application | null>(null);
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(max-width: 639px)");
+    const updateViewport = () => setIsMobile(mediaQuery.matches);
+    updateViewport();
+    mediaQuery.addEventListener("change", updateViewport);
+    return () => mediaQuery.removeEventListener("change", updateViewport);
+  }, []);
 
   useEffect(() => {
     if (!splineApp) return;
-    if (isInView && !reduced) splineApp.play();
+    if (isInView && !reduced && !isMobile) splineApp.play();
     else splineApp.stop();
-  }, [isInView, reduced, splineApp]);
+  }, [isInView, reduced, splineApp, isMobile]);
 
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -76,18 +85,25 @@ export function Hero() {
     <section
       id="top"
       ref={ref}
-      className="relative min-h-[100svh] w-full overflow-hidden bg-slate-900"
+      className="hero-page relative min-h-[100svh] w-full overflow-hidden bg-slate-900"
     >
       {/* Mobile/low-bandwidth fallback: always present behind the 3D scene */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 z-0 bg-[radial-gradient(circle_at_50%_38%,rgba(56,189,248,0.22),transparent_27%),radial-gradient(circle_at_72%_58%,rgba(45,212,191,0.16),transparent_24%),linear-gradient(145deg,#020617_0%,#0f172a_48%,#020617_100%)]"
+        className="absolute inset-0 z-0 bg-[radial-gradient(circle_at_50%_34%,rgba(56,189,248,0.30),transparent_20%),radial-gradient(circle_at_82%_24%,rgba(14,165,233,0.22),transparent_24%),radial-gradient(circle_at_18%_72%,rgba(45,212,191,0.16),transparent_28%),linear-gradient(155deg,#020617_0%,#0b1e33_46%,#020617_100%)] md:bg-[radial-gradient(circle_at_50%_38%,rgba(56,189,248,0.22),transparent_27%),radial-gradient(circle_at_72%_58%,rgba(45,212,191,0.16),transparent_24%),linear-gradient(145deg,#020617_0%,#0f172a_48%,#020617_100%)]"
       >
-        <div className="absolute left-1/2 top-[43%] h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full border border-cyan-300/10 bg-[radial-gradient(circle,rgba(34,211,238,0.16),rgba(15,23,42,0.08)_48%,transparent_70%)] blur-[1px] md:h-[34rem] md:w-[34rem]" />
+        <div className="mobile-aurora md:hidden">
+          <span className="mobile-aurora__orb mobile-aurora__orb-one" />
+          <span className="mobile-aurora__orb mobile-aurora__orb-two" />
+          <span className="mobile-aurora__orb mobile-aurora__orb-three" />
+          <span className="mobile-aurora__scan" />
+        </div>
+        <div className="absolute left-1/2 top-[43%] hidden h-[34rem] w-[34rem] -translate-x-1/2 -translate-y-1/2 rounded-full border border-cyan-300/10 bg-[radial-gradient(circle,rgba(34,211,238,0.16),rgba(15,23,42,0.08)_48%,transparent_70%)] blur-[1px] md:block" />
+        <div className="absolute inset-0 opacity-35 [background-image:linear-gradient(rgba(125,211,252,0.07)_1px,transparent_1px),linear-gradient(90deg,rgba(125,211,252,0.07)_1px,transparent_1px)] [background-size:34px_34px] [mask-image:linear-gradient(to_bottom,transparent_5%,black_35%,black_75%,transparent)] md:hidden" />
       </div>
 
       {/* Zoomed Spline background */}
-      {splineScene.startsWith("https://") && !reduced ? (
+      {splineScene.startsWith("https://") && !reduced && !isMobile ? (
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 z-[1] overflow-hidden"
@@ -97,7 +113,7 @@ export function Hero() {
               absolute left-1/2 top-1/2
               h-full w-full
               -translate-x-1/2 -translate-y-1/2
-              scale-[1.35] md:scale-[1.25]
+              scale-[1.75] sm:scale-[1.35] md:scale-[1.25]
               origin-center
               [filter:brightness(1.12)_saturate(1.05)]
             "
@@ -126,7 +142,7 @@ export function Hero() {
       {/* Sky-blue tint concentrated around the edges, fading toward the center */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-[4]"
+        className="pointer-events-none absolute inset-0 z-[4] max-[639px]:hidden"
         style={{
           backgroundImage:
             "radial-gradient(ellipse at center, rgba(56,189,248,0.015) 0%, rgba(56,189,248,0.075) 52%, rgba(56,189,248,0.30) 100%)",
@@ -175,19 +191,19 @@ export function Hero() {
       {/* Hero content */}
       <motion.div
         style={reduced ? {} : { y, opacity, scale }}
-        className="relative z-10 flex min-h-[100svh] flex-col items-center justify-center px-6 pb-28 pt-32 text-center sm:pb-32"
+        className="relative z-10 flex min-h-[100svh] flex-col items-center justify-center px-4 pb-24 pt-24 text-center sm:px-6 sm:pb-32 sm:pt-32"
       >
         {/* Main heading */}
-        <h1 className="w-full max-w-7xl font-display font-semibold tracking-[-0.045em] text-white [text-shadow:0_3px_24px_rgba(0,0,0,0.95)]">
-          <span className="block whitespace-nowrap text-[clamp(2rem,6.5vw,6.4rem)] leading-[0.92]">
+        <h1 className="hero-title w-full max-w-7xl font-display font-semibold tracking-[-0.045em] text-white [text-shadow:0_3px_24px_rgba(0,0,0,0.95)]">
+          <span className="block whitespace-nowrap text-[11vw] leading-[0.92] sm:text-[clamp(2rem,6.5vw,6.4rem)]">
             <SplitWords text="SOCIETY" delay={0.25} stagger={0.07} />
           </span>
 
-          <span className="mt-2 block whitespace-nowrap text-[clamp(1.5rem,4.4vw,4.4rem)] leading-[0.92] text-white">
+          <span className="mt-2 block whitespace-nowrap text-[8vw] leading-[0.92] text-white sm:text-[clamp(1.5rem,4.4vw,4.4rem)]">
             <SplitWords text="OF" delay={0.4} stagger={0.07} />
           </span>
 
-          <span className="mt-2 block whitespace-nowrap text-[clamp(2rem,6.5vw,6.4rem)] leading-[0.92] text-white text-glow">
+          <span className="mt-2 block whitespace-nowrap text-[8.8vw] leading-[0.92] text-white text-glow sm:text-[clamp(2rem,6.5vw,6.4rem)]">
             <SplitWords text="DIGITAL FORENSIC" delay={0.55} stagger={0.07} />
           </span>
         </h1>
@@ -201,7 +217,7 @@ export function Hero() {
             delay: 0.85,
             ease: [0.19, 1, 0.22, 1],
           }}
-          className="mt-8 max-w-2xl text-balance text-sm leading-relaxed text-white [text-shadow:0_2px_14px_rgba(0,0,0,0.95)] sm:text-base md:text-lg"
+          className="mt-6 max-w-[22rem] text-balance text-sm leading-relaxed text-white [text-shadow:0_2px_14px_rgba(0,0,0,0.95)] sm:mt-8 sm:max-w-2xl sm:text-base md:text-lg"
         >
           Advancing the science of digital evidence through research, collaboration, education, and
           meaningful dialogue across the global digital forensic community.
@@ -216,7 +232,7 @@ export function Hero() {
             delay: 1.1,
             ease: [0.19, 1, 0.22, 1],
           }}
-          className="mt-11 flex w-full max-w-md flex-col items-stretch gap-3 sm:max-w-none sm:flex-row sm:justify-center"
+          className="mt-8 flex w-full max-w-md flex-col items-stretch gap-3 sm:mt-11 sm:max-w-none sm:flex-row sm:justify-center"
         >
           <MagneticLink
             href="https://docs.google.com/forms/d/e/1FAIpQLSf3MpkGm82EpVyrk54oAECx9tFwtE7qN5hYJkHNsbl4jb8OEg/viewform"

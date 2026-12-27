@@ -207,6 +207,163 @@
   height: 1px;
 }
 
+/* Mobile-only refinements. Desktop and laptop layouts intentionally remain unchanged. */
+@media (max-width: 639px) {
+  .mobile-aurora {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .mobile-aurora::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(circle, rgba(186, 230, 253, 0.72) 0 1px, transparent 1.5px),
+      radial-gradient(circle, rgba(103, 232, 249, 0.48) 0 1px, transparent 1.5px);
+    background-position:
+      12% 18%,
+      78% 62%;
+    background-size:
+      137px 151px,
+      179px 163px;
+    opacity: 0.58;
+    animation: mobile-star-field 12s ease-in-out infinite alternate;
+  }
+
+  .mobile-aurora::after {
+    content: "";
+    position: absolute;
+    inset: 20% -30% 8%;
+    background:
+      linear-gradient(rgba(125, 211, 252, 0.055) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(125, 211, 252, 0.055) 1px, transparent 1px);
+    background-size: 34px 34px;
+    transform: perspective(520px) rotateX(58deg) translateY(18%);
+    transform-origin: center bottom;
+    mask-image: linear-gradient(to bottom, transparent 5%, black 48%, transparent 92%);
+    animation: mobile-grid-breathe 8s ease-in-out infinite alternate;
+  }
+
+  .mobile-aurora__orb {
+    position: absolute;
+    width: 23rem;
+    height: 23rem;
+    border-radius: 9999px;
+    filter: blur(46px);
+    opacity: 0.34;
+    will-change: transform;
+  }
+
+  .mobile-aurora__orb-one,
+  .mobile-aurora__orb-two,
+  .mobile-aurora__orb-three {
+    animation-timing-function: ease-in-out;
+  }
+
+  .mobile-aurora__orb-one {
+    top: 4%;
+    left: -58%;
+    background: rgba(56, 189, 248, 0.62);
+    animation:
+      mobile-aurora-drift-one 9s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite alternate,
+      mobile-aurora-pulse 5s ease-in-out infinite;
+  }
+
+  .mobile-aurora__orb-two {
+    top: 38%;
+    right: -62%;
+    background: rgba(45, 212, 191, 0.46);
+    animation:
+      mobile-aurora-drift-two 11s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite alternate,
+      mobile-aurora-pulse 6s 1s ease-in-out infinite;
+  }
+
+  .mobile-aurora__orb-three {
+    bottom: -18%;
+    left: 18%;
+    width: 15rem;
+    height: 15rem;
+    background: rgba(14, 165, 233, 0.48);
+    animation:
+      mobile-aurora-drift-three 13s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite alternate,
+      mobile-aurora-pulse 7s 2s ease-in-out infinite;
+  }
+
+  .mobile-aurora__scan {
+    position: absolute;
+    inset-inline: -25%;
+    top: -35%;
+    height: 38%;
+    background: linear-gradient(
+      to bottom,
+      transparent,
+      rgba(125, 211, 252, 0.12),
+      transparent
+    );
+    transform: rotate(-8deg);
+    filter: blur(10px);
+    animation: mobile-aurora-scan 9s ease-in-out infinite;
+  }
+
+  #partners,
+  #sponsors {
+    overflow-wrap: anywhere;
+  }
+
+  #partners [class*="max-w-52"],
+  #sponsors [class*="max-w-36"] {
+    max-height: 5.5rem;
+  }
+}
+
+@keyframes mobile-aurora-drift-one {
+  from { transform: translate3d(-12%, -4%, 0) scale(0.88) rotate(-8deg); }
+  to { transform: translate3d(78vw, 26vh, 0) scale(1.22) rotate(12deg); }
+}
+
+@keyframes mobile-aurora-drift-two {
+  from { transform: translate3d(12%, 4%, 0) scale(0.92) rotate(6deg); }
+  to { transform: translate3d(-78vw, -20vh, 0) scale(1.26) rotate(-10deg); }
+}
+
+@keyframes mobile-aurora-drift-three {
+  from { transform: translate3d(-18%, 16%, 0) scale(0.9) rotate(4deg); }
+  to { transform: translate3d(42vw, -34vh, 0) scale(1.18) rotate(-8deg); }
+}
+
+@keyframes mobile-aurora-pulse {
+  0%, 100% { opacity: 0.22; }
+  50% { opacity: 0.46; }
+}
+
+@keyframes mobile-star-field {
+  0%, 100% { transform: translate3d(-2%, 0, 0) scale(1); opacity: 0.38; }
+  50% { transform: translate3d(4%, -4%, 0) scale(1.055); opacity: 0.72; }
+}
+
+@keyframes mobile-grid-breathe {
+  from { opacity: 0.16; transform: perspective(520px) rotateX(58deg) translateY(22%) scale(1); }
+  to { opacity: 0.34; transform: perspective(520px) rotateX(58deg) translateY(14%) scale(1.035); }
+}
+
+@keyframes mobile-aurora-scan {
+  0%, 18% { transform: translateY(-25%) rotate(-8deg); opacity: 0; }
+  35% { opacity: 0.7; }
+  75%, 100% { transform: translateY(330%) rotate(-8deg); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-aurora__orb,
+  .mobile-aurora__scan,
+  .mobile-aurora::before,
+  .mobile-aurora::after {
+    animation: none;
+  }
+}
+
 @utility eyebrow {
   font-family: var(--font-mono);
   font-size: 0.6875rem;

@@ -328,7 +328,7 @@ export function Nav() {
               className="h-full w-full object-contain brightness-[1.45] contrast-[1.12] saturate-[1.12] drop-shadow-[0_3px_10px_rgba(0,0,0,0.82)]"
             />
           </span>
-          <span className="ml-2.5 font-serif text-lg font-medium tracking-[0.08em] text-white drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)] sm:text-xl">
+          <span className="ml-2.5 font-display text-lg font-medium tracking-[0.08em] text-white drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)] sm:text-xl">
             SDF
           </span>
         </a>

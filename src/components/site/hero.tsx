@@ -123,6 +123,16 @@ export function Hero() {
         className="absolute left-1/2 top-[38%] z-[2] h-[38rem] w-[38rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/[0.07] blur-3xl"
       />
 
+      {/* Sky-blue tint concentrated around the edges, fading toward the center */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-[4]"
+        style={{
+          backgroundImage:
+            "radial-gradient(ellipse at center, rgba(56,189,248,0.015) 0%, rgba(56,189,248,0.075) 52%, rgba(56,189,248,0.30) 100%)",
+        }}
+      />
+
       {/* Fine grid */}
       <div
         aria-hidden="true"

@@ -1,9 +1,30 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowUpRight, CalendarDays, FileText, MapPin } from "lucide-react";
 import { CinematicGallery } from "./gallery";
-import { partners, sponsors } from "./data";
+import { sponsors } from "./data";
 import { REGISTRATION_URL } from "./registration";
 import ifipLogo from "@/logo/logo_ifip.jpg";
+import fourN6PublicationsLogo from "@/assets/conference/4N6-publications-logo.jpeg";
+import fourN6NewsLogo from "@/assets/conference/4N6-news-logo.PNG";
+import idefenceLogo from "@/assets/conference/iDefence-logo.jpeg";
+import cyethackLogo from "@/logo/cyethack-logo.png";
+import forensicCybertechLogo from "@/logo/forensic-cybertech.jpg";
+import ggsqrLogo from "@/logo/ggsqr-solutions-logo.jpg";
+import skillsDaLogo from "@/logo/SkillsDA-Logo-dark.png";
+import thirdEyeLogo from "@/logo/3rd-eye-logo.png";
+import kwickLogo from "@/logo/kwick_soft_logo.png";
+import webhackLogo from "@/logo/webhack-solutions.jpeg";
+
+const partnerLinks = {
+  iDefence: "https://idefence-innovations.com/",
+  ggsqr: "https://www.ggsqr.in/",
+};
+
+const mediaPartnerLinks = {
+  publications: "https://4n6.org.in/",
+  news: "https://4n6news.com/",
+  webhack: "https://webhacksolutions.com/",
+};
 
 export function IfipConferencePage() {
   return (
@@ -152,26 +173,93 @@ export function IfipConferencePage() {
         >
           Conference Partners
         </h2>
-        <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
-          {partners.map((partner) => (
+        <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
+          {[
+            {
+              name: "iDefence Innovations Pvt. Ltd.",
+              logo: idefenceLogo,
+              href: partnerLinks.iDefence,
+            },
+            { name: "GGSQR Solutions", logo: ggsqrLogo, href: partnerLinks.ggsqr },
+          ].map((partner) => (
             <div
-              key={partner}
-              className="flex min-h-20 items-center justify-center rounded-2xl border border-border/70 bg-card/60 px-4 py-5 text-center text-sm font-medium tracking-wide text-foreground shadow-sm transition-colors hover:border-border hover:bg-muted/30 sm:text-base"
+              key={partner.name}
+              className="flex min-h-52 flex-col items-center rounded-2xl border border-border/70 bg-card/60 px-5 py-5 text-center shadow-sm transition-colors hover:border-border hover:bg-muted/30"
             >
-              {partner}
+              <span className="text-base font-semibold tracking-wide text-foreground">
+                {partner.name}
+              </span>
+              {partner.logo ? (
+                partner.href ? (
+                  <a
+                    href={partner.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Visit ${partner.name} website`}
+                    className="mt-4 transition-opacity hover:opacity-80"
+                  >
+                    <img
+                      src={partner.logo}
+                      alt={`${partner.name} logo`}
+                      className="h-28 w-full max-w-52 rounded-lg bg-white object-contain p-2"
+                    />
+                  </a>
+                ) : (
+                  <img
+                    src={partner.logo}
+                    alt={`${partner.name} logo`}
+                    className="mt-4 h-28 w-full max-w-52 rounded-lg bg-white object-contain p-2"
+                  />
+                )
+              ) : null}
             </div>
           ))}
         </div>
         <h3 className="mt-10 text-lg font-semibold tracking-tight text-foreground">
           Media Partners
         </h3>
-        <div className="mt-5 flex flex-wrap gap-3">
-          {["4N6 Magazine", "4N6 News"].map((mediaPartner) => (
+        <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
+          {[
+            {
+              name: "4N6 Publications",
+              logo: fourN6PublicationsLogo,
+              href: mediaPartnerLinks.publications,
+            },
+            { name: "4N6 News", logo: fourN6NewsLogo, href: mediaPartnerLinks.news },
+            {
+              name: "WebHack Solutions",
+              logo: webhackLogo,
+              href: mediaPartnerLinks.webhack,
+            },
+          ].map((mediaPartner) => (
             <div
-              key={mediaPartner}
-              className="inline-flex w-fit items-center justify-center whitespace-nowrap rounded-2xl border border-border/70 bg-card/60 px-4 py-3 text-center text-sm font-medium tracking-wide text-foreground shadow-sm transition-colors hover:border-border hover:bg-muted/30 sm:text-base"
+              key={mediaPartner.name}
+              className="flex min-h-52 flex-col items-center rounded-2xl border border-border/70 bg-card/60 px-5 py-5 text-center shadow-sm transition-colors hover:border-border hover:bg-muted/30"
             >
-              {mediaPartner}
+              <span className="text-base font-semibold tracking-wide text-foreground">
+                {mediaPartner.name}
+              </span>
+              {mediaPartner.href ? (
+                <a
+                  href={mediaPartner.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Visit ${mediaPartner.name} website`}
+                  className="mt-4 transition-opacity hover:opacity-80"
+                >
+                  <img
+                    src={mediaPartner.logo}
+                    alt={`${mediaPartner.name} logo`}
+                    className="h-28 w-full max-w-52 rounded-lg bg-white object-contain p-2"
+                  />
+                </a>
+              ) : (
+                <img
+                  src={mediaPartner.logo}
+                  alt={`${mediaPartner.name} logo`}
+                  className="mt-4 h-28 w-full max-w-52 rounded-lg bg-white object-contain p-2"
+                />
+              )}
             </div>
           ))}
         </div>
@@ -192,14 +280,88 @@ export function IfipConferencePage() {
           Sponsors
         </h2>
         <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
-          {sponsors.map((sponsor) => (
-            <div
-              key={sponsor}
-              className="flex min-h-20 items-center justify-center rounded-2xl border border-border/70 bg-card/60 px-4 py-5 text-center text-sm font-medium tracking-wide text-foreground shadow-sm transition-colors hover:border-border hover:bg-muted/30 sm:text-base"
-            >
-              {sponsor}
-            </div>
-          ))}
+          {sponsors.map((sponsor) => {
+            if (sponsor === "CYETHACK SOLUTIONS") {
+              return (
+              <a
+                key={sponsor}
+                href="https://www.cyethack.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Visit Cyethack Solutions website"
+                className="flex min-h-28 flex-col items-center justify-center gap-2 rounded-2xl border border-border/70 bg-card/60 px-4 py-4 text-center shadow-sm transition-colors hover:border-border hover:bg-muted/30"
+              >
+                <img
+                  src={cyethackLogo}
+                  alt="Cyethack Solutions logo"
+                  className="h-16 w-full max-w-36 object-contain"
+                />
+                <span className="text-sm font-medium tracking-wide text-foreground">
+                  {sponsor}
+                </span>
+              </a>
+              );
+            }
+            if (sponsor === "FORENSIC CYBERTECH") {
+              return (
+              <a
+                key={sponsor}
+                href="https://forensiccybertech.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Visit Forensic Cybertech website"
+                className="flex min-h-28 flex-col items-center justify-center gap-2 rounded-2xl border border-border/70 bg-card/60 px-4 py-4 text-center shadow-sm transition-colors hover:border-border hover:bg-muted/30"
+              >
+                <img
+                  src={forensicCybertechLogo}
+                  alt="Forensic Cybertech logo"
+                  className="h-16 w-full max-w-36 object-contain"
+                />
+                <span className="text-sm font-medium tracking-wide text-foreground">
+                  {sponsor}
+                </span>
+              </a>
+              );
+            }
+            const sponsorLinks: Record<string, { href: string; logo: string }> = {
+              "KWICK FORENSIC": { href: "https://kwickforensic.com/", logo: kwickLogo },
+              SKILLSDA: { href: "https://skillsdalms.com/", logo: skillsDaLogo },
+              "3RD EYE": { href: "https://3ets.in/", logo: thirdEyeLogo },
+              "GGSQR SOLUTIONS": { href: "https://www.ggsqr.in/", logo: ggsqrLogo },
+            };
+            const sponsorLink = sponsorLinks[sponsor];
+            if (sponsorLink) {
+              return (
+                <a
+                  key={sponsor}
+                  href={sponsorLink.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Visit ${sponsor} website`}
+                  className="flex min-h-28 flex-col items-center justify-center gap-2 rounded-2xl border border-border/70 bg-card/60 px-4 py-4 text-center shadow-sm transition-colors hover:border-border hover:bg-muted/30"
+                >
+                  {sponsorLink.logo ? (
+                    <img
+                      src={sponsorLink.logo}
+                      alt={`${sponsor} logo`}
+                      className="h-16 w-full max-w-36 object-contain"
+                    />
+                  ) : null}
+                  <span className="text-sm font-medium tracking-wide text-foreground">
+                    {sponsor}
+                  </span>
+                </a>
+              );
+            }
+            return (
+              <div
+                key={sponsor}
+                className="flex min-h-20 items-center justify-center rounded-2xl border border-border/70 bg-card/60 px-4 py-5 text-center text-sm font-medium tracking-wide text-foreground shadow-sm transition-colors hover:border-border hover:bg-muted/30 sm:text-base"
+              >
+                {sponsor}
+              </div>
+            );
+          })}
         </div>
       </section>
 

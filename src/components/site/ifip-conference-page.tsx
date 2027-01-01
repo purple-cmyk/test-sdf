@@ -55,10 +55,20 @@ const sponsorLogos: Record<string, string> = {
 
 const sponsorLinks: Record<string, string> = {
   "Kwick Forensics": "https://kwickforensic.com/",
+  Cellebrite: "https://cellebrite.com/en/home/",
+  "MH Services Private Limited": "https://mh-service.de/en/",
+  "4N6 Care Technologies Private Limited": mediaPartnerLinks.publications,
+  secfore: "https://secfore.com/",
+  "Stellar Information Technology Pvt Ltd": "https://www.stellarinfo.com/",
   "Forensic CyberTech": "https://forensiccybertech.com/",
   "3rd Eye Techno Solutions Pvt Ltd": "https://3ets.in/",
+  ProDiscover: "https://prodiscover.com/",
+  "Lab Systems India Pvt. Ltd": "https://www.labsystems.co.in/",
+  systools: "https://www.systoolsgroup.com/",
   SkillsDA: "https://skillsdalms.com/",
+  "Power Forensics": "https://powerforensics.in/",
   "GGSQR Solutions Pvt. Ltd.": "https://www.ggsqr.in/",
+  "CyberPeace Corps": "https://cyberpeace.global/",
   iDefence: partnerLinks.iDefence,
 };
 

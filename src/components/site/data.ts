@@ -203,14 +203,26 @@ export const agenda = [
 ];
 
 export const sponsors = [
-  "LAB SYSTEMS",
-  "3RD EYE",
-  "MH SERVICES",
-  "SKILLSDA",
-  "CYETHACK SOLUTIONS",
-  "FORENSIC CYBERTECH",
-  "KWICK FORENSIC",
-  "GGSQR SOLUTIONS"
+  "Kwick Forensics",
+  "Cellebrite",
+  "MH Services Private Limited",
+  "secfore",
+  "Stellar Information Technology Pvt Ltd",
+  "Forensic CyberTech",
+  "3rd Eye Techno Solutions Pvt Ltd",
+  "ProDiscover",
+  "Lab Systems India Pvt. Ltd",
+  "systools",
+  "4N6 Care Technologies Private Limited",
+  "SkillsDA",
+  "Power Forensics",
+  "GGSQR Solutions Pvt. Ltd.",
+  "CyberPeace Corps",
+  "cyber intelligence",
+  "indian oil",
+  "DRDO",
+  "NFSU",
+  "iDefence",
 ];
 
 export const partners = [

@@ -4,15 +4,24 @@ import { CinematicGallery } from "./gallery";
 import { sponsors } from "./data";
 import { REGISTRATION_URL } from "./registration";
 import ifipLogo from "@/logo/logo_ifip.jpg";
-import fourN6PublicationsLogo from "@/assets/conference/4N6-publications-logo.jpeg";
-import fourN6NewsLogo from "@/assets/conference/4N6-news-logo.png";
-import idefenceLogo from "@/assets/conference/iDefence-logo.jpeg";
-import cyethackLogo from "@/logo/cyethack-logo.png";
-import forensicCybertechLogo from "@/logo/forensic-cybertech.jpg";
-import ggsqrLogo from "@/logo/ggsqr-solutions-logo.jpg";
-import skillsDaLogo from "@/logo/SkillsDA-Logo-dark.png";
+import cyberIntelligenceLogo from "@/logo/cyber-intelligence-logo.png";
+import fourN6SponsorLogo from "@/logo/four-n6-sponsor-logo.svg";
+import forensicCybertechSponsorLogo from "@/logo/forensic-cybertech-sponsor.svg";
+import ggsqrSponsorLogo from "@/logo/ggsqr-sponsor.svg";
+import iDefenceSponsorLogo from "@/logo/idefence-sponsor.svg";
+import kwickSponsorLogo from "@/logo/kwick-forensics-sponsor.png";
+import labSystemsLogo from "@/logo/lab-systems-sponsor.jpg";
+import mhServicesLogo from "@/logo/mh-services-sponsor.png";
+import nfsuLogo from "@/logo/nfsu-sponsor.png";
+import powerForensicsLogo from "@/logo/power-forensics-sponsor.png";
+import proDiscoverLogo from "@/logo/prodiscover-sponsor.svg";
+import secforeLogo from "@/logo/secfore-sponsor.svg";
+import skillsDaSponsorLogo from "@/logo/skillsda-sponsor.png";
+import stellarLogo from "@/logo/stellar-information-technology-sponsor.svg";
+import fourN6PublicationsLogo from "@/logo/4N6-publications-logo.jpeg";
+import fourN6NewsLogo from "@/logo/4N6-news-logo.PNG";
+import idefenceLogo from "@/logo/iDefence-logo.jpeg";
 import thirdEyeLogo from "@/logo/3rd-eye-logo.png";
-import kwickLogo from "@/logo/kwick_soft_logo.png";
 import webhackLogo from "@/logo/webhack-solutions.jpeg";
 
 const partnerLinks = {
@@ -24,6 +33,33 @@ const mediaPartnerLinks = {
   publications: "https://4n6.org.in/",
   news: "https://4n6news.com/",
   webhack: "https://webhacksolutions.com/",
+};
+
+const sponsorLogos: Record<string, string> = {
+  "Kwick Forensics": kwickSponsorLogo,
+  "MH Services Private Limited": mhServicesLogo,
+  secfore: secforeLogo,
+  "Stellar Information Technology Pvt Ltd": stellarLogo,
+  "Forensic CyberTech": forensicCybertechSponsorLogo,
+  "3rd Eye Techno Solutions Pvt Ltd": thirdEyeLogo,
+  ProDiscover: proDiscoverLogo,
+  "Lab Systems India Pvt. Ltd": labSystemsLogo,
+  "4N6 Care Technologies Private Limited": fourN6SponsorLogo,
+  SkillsDA: skillsDaSponsorLogo,
+  "Power Forensics": powerForensicsLogo,
+  "GGSQR Solutions Pvt. Ltd.": ggsqrSponsorLogo,
+  "cyber intelligence": cyberIntelligenceLogo,
+  NFSU: nfsuLogo,
+  iDefence: iDefenceSponsorLogo,
+};
+
+const sponsorLinks: Record<string, string> = {
+  "Kwick Forensics": "https://kwickforensic.com/",
+  "Forensic CyberTech": "https://forensiccybertech.com/",
+  "3rd Eye Techno Solutions Pvt Ltd": "https://3ets.in/",
+  SkillsDA: "https://skillsdalms.com/",
+  "GGSQR Solutions Pvt. Ltd.": "https://www.ggsqr.in/",
+  iDefence: partnerLinks.iDefence,
 };
 
 export function IfipConferencePage() {
@@ -180,7 +216,7 @@ export function IfipConferencePage() {
               logo: idefenceLogo,
               href: partnerLinks.iDefence,
             },
-            { name: "GGSQR Solutions", logo: ggsqrLogo, href: partnerLinks.ggsqr },
+            { name: "GGSQR Solutions", logo: ggsqrSponsorLogo, href: partnerLinks.ggsqr },
           ].map((partner) => (
             <div
               key={partner.name}
@@ -281,84 +317,42 @@ export function IfipConferencePage() {
         </h2>
         <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
           {sponsors.map((sponsor) => {
-            if (sponsor === "CYETHACK SOLUTIONS") {
-              return (
-              <a
-                key={sponsor}
-                href="https://www.cyethack.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Visit Cyethack Solutions website"
-                className="flex min-h-28 flex-col items-center justify-center gap-2 rounded-2xl border border-border/70 bg-card/60 px-4 py-4 text-center shadow-sm transition-colors hover:border-border hover:bg-muted/30"
-              >
-                <img
-                  src={cyethackLogo}
-                  alt="Cyethack Solutions logo"
-                  className="h-16 w-full max-w-36 object-contain"
-                />
+            const href = sponsorLinks[sponsor];
+            const logo = sponsorLogos[sponsor];
+            const cardContents = (
+              <>
+                {logo ? (
+                  <img
+                    src={logo}
+                    alt={`${sponsor} logo`}
+                    className="h-16 w-full max-w-36 rounded bg-white object-contain p-1"
+                  />
+                ) : null}
                 <span className="text-sm font-medium tracking-wide text-foreground">
                   {sponsor}
                 </span>
-              </a>
-              );
-            }
-            if (sponsor === "FORENSIC CYBERTECH") {
-              return (
-              <a
-                key={sponsor}
-                href="https://forensiccybertech.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Visit Forensic Cybertech website"
-                className="flex min-h-28 flex-col items-center justify-center gap-2 rounded-2xl border border-border/70 bg-card/60 px-4 py-4 text-center shadow-sm transition-colors hover:border-border hover:bg-muted/30"
-              >
-                <img
-                  src={forensicCybertechLogo}
-                  alt="Forensic Cybertech logo"
-                  className="h-16 w-full max-w-36 object-contain"
-                />
-                <span className="text-sm font-medium tracking-wide text-foreground">
-                  {sponsor}
-                </span>
-              </a>
-              );
-            }
-            const sponsorLinks: Record<string, { href: string; logo: string }> = {
-              "KWICK FORENSIC": { href: "https://kwickforensic.com/", logo: kwickLogo },
-              SKILLSDA: { href: "https://skillsdalms.com/", logo: skillsDaLogo },
-              "3RD EYE": { href: "https://3ets.in/", logo: thirdEyeLogo },
-              "GGSQR SOLUTIONS": { href: "https://www.ggsqr.in/", logo: ggsqrLogo },
-            };
-            const sponsorLink = sponsorLinks[sponsor];
-            if (sponsorLink) {
+              </>
+            );
+            if (href) {
               return (
                 <a
                   key={sponsor}
-                  href={sponsorLink.href}
+                  href={href}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`Visit ${sponsor} website`}
                   className="flex min-h-28 flex-col items-center justify-center gap-2 rounded-2xl border border-border/70 bg-card/60 px-4 py-4 text-center shadow-sm transition-colors hover:border-border hover:bg-muted/30"
                 >
-                  {sponsorLink.logo ? (
-                    <img
-                      src={sponsorLink.logo}
-                      alt={`${sponsor} logo`}
-                      className="h-16 w-full max-w-36 object-contain"
-                    />
-                  ) : null}
-                  <span className="text-sm font-medium tracking-wide text-foreground">
-                    {sponsor}
-                  </span>
+                  {cardContents}
                 </a>
               );
             }
             return (
               <div
                 key={sponsor}
-                className="flex min-h-20 items-center justify-center rounded-2xl border border-border/70 bg-card/60 px-4 py-5 text-center text-sm font-medium tracking-wide text-foreground shadow-sm transition-colors hover:border-border hover:bg-muted/30 sm:text-base"
+                className="flex min-h-28 flex-col items-center justify-center gap-2 rounded-2xl border border-border/70 bg-card/60 px-4 py-4 text-center shadow-sm"
               >
-                {sponsor}
+                {cardContents}
               </div>
             );
           })}
